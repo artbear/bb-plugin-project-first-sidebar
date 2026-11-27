@@ -843,7 +843,7 @@ describe("visible root placement", () => {
     });
     await screen.findByText("Root");
     const rootMenu = await openMenu(threadRow("thr_root"));
-    expect(menuLabels(rootMenu)).toEqual(["Alpha", "Beta", "Без секции"]);
+    expect(menuLabels(rootMenu)).toEqual(["Alpha", "Beta", "Без секции", "Статус треда"]);
     expect(rootMenu.querySelector('[role="menuitem"][disabled]')?.textContent).toBe("Без секции");
     expect(latestRootChoices).toEqual([
       { id: expect.any(String), label: "Alpha", selected: false, disabled: false },
@@ -855,6 +855,7 @@ describe("visible root placement", () => {
     expect(view.slot.inspection.rpcCalls.filter((call) => call.method === "assignProjectSection" || call.method === "clearProjectSectionAssignment")).toEqual(calls);
 
     const childMenu = await openMenu(threadRow("thr_child"));
+    expect(menuLabels(childMenu)).toContain("Статус треда");
     expect(menuLabels(childMenu)).not.toContain("Секция проекта");
     expect(menuLabels(childMenu)).not.toContain("Без секции");
     fireEvent.click(within(project("proj_app")).getByRole("button", { name: "Environment actions" }));
